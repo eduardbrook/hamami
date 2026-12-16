@@ -295,6 +295,13 @@ td.name, th.name { text-align: right; padding-right: 12px; font-weight: 700; pos
     if (g.oppGoals) {
       h += '<div class="dnote">שערים שספגנו לפי מספר יריב: ' + Object.keys(g.oppGoals).sort(function (a, b) { return g.oppGoals[b] - g.oppGoals[a]; }).map(function (k) { return '#' + k + ' (' + g.oppGoals[k] + ')'; }).join(', ') + '</div>';
     }
+    if (g.ex) {
+      var e = g.ex, gt = function (o) { return o.fb + ' מהתפרצות · ' + o.pp + ' ביתרון מספרי · ' + o.pen + ' מפנדל'; };
+      h += '<div class="dnote">סוגי שערים שלנו: ' + gt(e.gtUs) + '</div>';
+      h += '<div class="dnote">סוגי שערים של היריב: ' + gt(e.gtThem) + '</div>';
+      h += '<div class="dnote">ניצול יתרון מספרי: אנחנו ' + e.ppUs[0] + '/' + e.ppUs[1] + ' · היריב ' + e.ppThem[0] + '/' + e.ppThem[1] + '</div>';
+      if (e.penThemMiss) h += '<div class="dnote">פנדלים נגדנו שהוחמצו: ' + e.penThemMiss + '</div>';
+    }
     return h;
   }
   function playerTable(g) {
